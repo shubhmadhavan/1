@@ -1,5 +1,5 @@
 :root {
-  --folder-w: clamp(150px, 42vw, 249px);
+  --folder-w: clamp(150px, 42vw, 229px);
   --folder-ratio: 249 / 158;
   --gold-1: #be963a;
   --gold-2: #785a02;
