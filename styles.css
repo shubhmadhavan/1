@@ -3,7 +3,7 @@
 /* ---------- Light (default) ---------- */
 
 :root {
-  --folder-w: clamp(150px, 42vw, 249px);
+  --folder-w: clamp(150px, 42vw, 229px);
   --folder-ratio: 249 / 158;
 
   --bg: #FFFFFF;
