@@ -218,3 +218,74 @@ body::before {
 .folder-icon { will-change: transform; }
 
 
+
+
+:root {
+  --folder-w: clamp(150px, 42vw, 249px);
+  --folder-ratio: 249 / 158;
+
+  /* Muted antique brass */
+  --gold-1: #c5a45e;
+  --gold-2: #8e7138;
+}
+
+/* Deep espresso background */
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #49351c 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #21170e 0%,
+      #17110b 48%,
+      #292014 100%
+    );
+
+  font-family: system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle background texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("img/0.png") repeat;
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Antique gold folders */
+.folder-icon {
+  background:
+    linear-gradient(
+      145deg,
+      #d0b477 0%,
+      #ae8b49 38%,
+      #86652e 75%,
+      #705323 100%
+    );
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 240, 200, 0.24);
+}
+
+/* Softer, warmer image tint */
+.folder-icon::after {
+  background: rgba(222, 180, 105, 0.16);
+}
+
+/* Folder labels */
+.folder-label {
+  color: #e4d7b9;
+  opacity: 0.78;
+}
