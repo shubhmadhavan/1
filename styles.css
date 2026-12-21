@@ -6,9 +6,10 @@
   --folder-w: clamp(150px, 42vw, 229px);
   --folder-ratio: 249 / 158;
 
-  --bg: #9d9888;
-  --bg-alt: #c2beab;
-  --panel: #F4F1EB;
+  --bg: #8f7558;
+  --bg-alt: #a79683;
+  --panel: #bdaa93;
+
   --border: #E0DBD4;
   --text: #333333;
   --muted: #8A7B68;
