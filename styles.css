@@ -1,35 +1,39 @@
 /* Earthy theme (light + dark), palette from transcripts-eta.vercel.app */
 
-/* ---------- Light (default) ---------- */
+/* ---------- Light (default): Earthy light of the sites, on warm ivory ---------- */
 
 :root {
   --folder-w: clamp(150px, 42vw, 229px);
   --folder-ratio: 249 / 158;
 
-  --bg: #8f7558;
-  --bg-alt: #a79683;
-  --panel: #bdaa93;
+  --bg: #FAF6EE;
+  --bg-alt: #EFE6D6;
+  --glow: #FFFDF9;
+  --panel: #F4F1EB;
 
-  --border: #E0DBD4;
+  --border: #DDD2C0;
   --text: #333333;
   --muted: #8A7B68;
   --faint: #B3A895;
-  --heading: #342114;
+  --heading: #7A4A2A;
   --accent: #9A5435;
   --link: #8E4740;
   --hover: #EDE8E0;
 
-  /* Folder body: warm clay */
-  --folder-bg: linear-gradient(145deg, #C27B55 0%, #9A5435 60%, #7A4A2A 100%);
-  --folder-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  /* Folder body: parchment, so it warms the picture without tinting it */
+  --folder-bg: linear-gradient(145deg, #F1E4CB 0%, #E0CBA6 60%, #CDB48A 100%);
+  --folder-shadow: none;
+  --lift: 0 1px 2px rgba(94, 58, 34, 0.22), 0 10px 22px -8px rgba(94, 58, 34, 0.38);
+  --image-opacity: 0.9;
 
-  --label: var(--heading);
+  --label: #6B4226;
+  --label-opacity: 1;
   --label-hover: var(--accent);
-  --tint: rgba(244, 241, 235, 0.10);
-  --texture-opacity: 0.0214;
-  --fallback-text: #FFF8F0;
-  --fallback-shadow: rgba(60, 30, 10, 0.35);
-  --shine: rgba(255, 255, 255, 0.4);
+  --tint: linear-gradient(180deg, rgba(255, 248, 235, 0.10), rgba(122, 74, 42, 0.10));
+  --texture-opacity: 0.02;
+  --fallback-text: #6B4226;
+  --fallback-shadow: rgba(255, 255, 255, 0.5);
+  --shine: rgba(255, 255, 255, 0.45);
 
   color-scheme: light;
 }
@@ -39,6 +43,7 @@
 :root[data-theme="dark"] {
   --bg: #100E0D;
   --bg-alt: #0C0A08;
+  --glow: #171412;
   --panel: #171412;
   --border: #38332D;
   --text: #CFC9C0;
@@ -51,6 +56,9 @@
 
   /* Folder body: antique gold (original look) */
   --folder-bg: linear-gradient(145deg, #d0b477 0%, #ae8b49 38%, #86652e 75%, #705323 100%);
+  --lift: none;
+  --image-opacity: 0.55;
+  --label-opacity: 0.8;
   --folder-shadow: 0 5px 18px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 240, 200, 0.24);
 
   --label: var(--heading);
@@ -77,7 +85,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   background:
-    radial-gradient(ellipse at 50% 0%, var(--panel) 0%, transparent 65%),
+    radial-gradient(ellipse at 50% 0%, var(--glow, var(--panel)) 0%, transparent 65%),
     linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
   background-attachment: fixed;
   color: var(--text);
@@ -115,12 +123,28 @@ body::before {
 .folder {
   display: block;
   width: var(--folder-w);
+  position: relative;
+  isolation: isolate;
   color: inherit;
   text-decoration: none;
   user-select: none;
   -webkit-user-select: none;
   cursor: pointer;
   outline: none;
+}
+
+/* Shadow under the folder (the icon's own would be cut off by its clip-path) */
+.folder::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--folder-w) * 0.0635);
+  left: 0;
+  width: 100%;
+  height: calc(var(--folder-w) * 0.571);
+  border-radius: 0 0 12px 12px;
+  box-shadow: var(--lift, none);
+  transition: transform 0.2s ease;
 }
 
 .folder-icon {
@@ -146,9 +170,21 @@ body::before {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.55;
+  opacity: var(--image-opacity, 0.55);
   z-index: 1;
   pointer-events: none;
+}
+
+/* Black-and-white pictures: printed on the parchment in light, set per picture (--o, --f) in dark */
+.folder-overlay.mono {
+  opacity: 0.86;
+  filter: sepia(0.45) contrast(0.92);
+  mix-blend-mode: multiply;
+}
+:root[data-theme="dark"] .folder-overlay.mono {
+  opacity: var(--o, 0.55);
+  filter: var(--f, none);
+  mix-blend-mode: normal;
 }
 
 /* Warm tint */
@@ -218,15 +254,16 @@ body::before {
   line-height: 1.3;
   text-align: left;
 
-  opacity: 0.8;
-  transition: opacity 0.2s ease-in;
+  opacity: var(--label-opacity, 0.8);
+  transition: opacity 0.2s ease-in, color 0.2s ease-in;
 }
 
 /* ---------- Interaction ---------- */
 
 /* Hover only on devices that truly hover (avoids sticky hover on touch) */
 @media (hover: hover) {
-  .folder:hover .folder-icon {
+  .folder:hover .folder-icon,
+  .folder:hover::before {
     transform: scale(1.08);
   }
   .folder:hover .folder-icon::before {
@@ -234,12 +271,15 @@ body::before {
   }
   .folder:hover .folder-label {
     opacity: 1;
+    color: var(--label-hover);
   }
 }
 
 /* Keyboard focus and number-key trigger */
 .folder:focus-visible .folder-icon,
-.folder.hovered .folder-icon {
+.folder.hovered .folder-icon,
+.folder:focus-visible::before,
+.folder.hovered::before {
   transform: scale(1.08);
 }
 .folder:focus-visible .folder-icon::before,
@@ -256,7 +296,8 @@ body::before {
 }
 
 /* Press feedback */
-.folder:active .folder-icon {
+.folder:active .folder-icon,
+.folder:active::before {
   transform: scale(0.97);
 }
 

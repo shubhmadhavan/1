@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#100E0D" media="(prefers-color-scheme: dark)">
 
   <meta name="author" content="Shubh Madhavan">
@@ -59,7 +59,7 @@
 
     <a class="folder" href="https://shubhmadhavan.github.io/Constitution-of-India/" style="--top: 8vh; --left: 38vw;">
       <div class="folder-icon">
-        <img src="img/3.jpg" style="opacity: 0.8 !important; filter: contrast(0.46);" class="folder-overlay" alt="" loading="lazy" onerror="this.style.display='none'; this.parentNode.classList.add('no-img')">
+        <img src="img/3.jpg" style="--o: 0.8; --f: contrast(0.46);" class="folder-overlay mono" alt="" loading="lazy" onerror="this.style.display='none'; this.parentNode.classList.add('no-img')">
       </div>
       <div class="folder-label">3. Constitution of India</div>
     </a>
@@ -128,7 +128,7 @@
       btn.setAttribute('aria-label', btn.title);
       // keep the mobile browser bar in sync
       document.querySelectorAll('meta[name="theme-color"]').forEach(m => {
-        m.setAttribute('content', dark ? '#100E0D' : '#FFFFFF');
+        m.setAttribute('content', dark ? '#100E0D' : '#FAF6EE');
         m.removeAttribute('media');
       });
     }
