@@ -304,7 +304,7 @@ body::before {
 /* Tighter column gap on touch devices */
 @media (hover: none) {
   .desk {
-    gap: 32px 20px !important;
+    gap: 32px 16px !important;
   }
 }
 
